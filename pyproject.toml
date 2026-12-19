@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cursive-htr"
+version = "0.1.0"
+description = "PyTorch development tools for connected handwriting recognition"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.4,<3", "Pillow>=10", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "nbformat>=5.10,<6"]
+
+[project.scripts]
+htr-check = "cursive_htr.check:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cursive_htr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+src = ["src"]
+extend-exclude = ["deeplearningmodel", "gui.py", "test_handwriting.py", "train_resnet_model.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
