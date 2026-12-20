@@ -11,6 +11,27 @@
 
 The default uses all available engines below. Disable full_suite to omit TrOCR Large and ConvText. Model weights stay in the runtime cache. With Drive enabled, reports and pilot data persist under MyDrive/CursiveHTR. Reports include reference text, predictions and input IDs. Keep them private for personal documents.
 
+## Local pilot results
+
+These are actual predictions from ten model and language combinations on 160 distinct inputs. Re-scoring verified all 448 predictions against the pinned sample IDs and image hashes. The [CSV](../benchmarks/mac_cpu.csv) includes edit counts, denominators and checkpoint revisions.
+
+| Language | Model | Samples | CER | WER | GER | Exact matches | Median ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| en | PaddlePaddle/PP-OCRv6_small_rec_onnx | 32 | 21.58% | 56.10% | 21.58% | 8 | 18.90 |
+| en | microsoft/trocr-large-handwritten | 32 | 23.29% | 60.16% | 23.29% | 5 | 9541.14 |
+| en | microsoft/trocr-base-handwritten | 32 | 32.76% | 53.66% | 32.76% | 6 | 2722.19 |
+| en | DAIR-Group/HTR-ConvText | 32 | 40.37% | 70.73% | 40.37% | 3 | 117.98 |
+| en | tessdata_best/eng | 32 | 77.80% | 92.68% | 77.80% | 0 | 22.15 |
+| en | microsoft/trocr-small-handwritten | 32 | 81.83% | 109.76% | 81.83% | 0 | 104.39 |
+| hi | PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx | 64 | 60.75% | 100.00% | 80.95% | 3 | 17.71 |
+| hi | tessdata_best/hin | 64 | 83.33% | 118.75% | 99.05% | 1 | 58.10 |
+| kn | anandkaman/arjuna-ocr-kn-en | 64 | 31.15% | 103.12% | 42.99% | 9 | 92.76 |
+| kn | tessdata_best/kan | 64 | 67.76% | 148.44% | 88.79% | 3 | 102.34 |
+
+PP-OCRv6 Small had the lowest English character error rate, while TrOCR Base made the fewest word edits. The gap between PP-OCRv6 and TrOCR Large was only eleven character edits. The best Hindi and Kannada systems transcribed just 3 and 9 whole words correctly, respectively. These samples are too small to establish production accuracy.
+
+Local measurements used Python 3.11.18, PyTorch 2.16.0, Transformers 4.57.6, ONNX Runtime 1.32.0, tesserocr 2.13.0 and an 8 GB Apple Silicon Mac on CPU. Runs used shared resources and some overlapped. The larger models were particularly sensitive to memory pressure. Use a fresh Colab run for GPU timings.
+
 ## What runs
 
 | Inputs | Engine | Backend |
