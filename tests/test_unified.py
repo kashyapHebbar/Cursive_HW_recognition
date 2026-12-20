@@ -40,7 +40,10 @@ def test_routing_and_layout(monkeypatch):
 def test_api_and_exports(monkeypatch):
     monkeypatch.setattr(pages, "engine", fake_engine)
     with TestClient(app) as client:
-        assert "Transcribe" in client.get("/").text
+        assert "Inkline" in client.get("/").text
+        for asset in ("app.js", "app.css", "credits.txt", "en.jpg", "hi.jpg", "kn.jpg"):
+            assert client.get("/assets/" + asset).status_code == 200
+        assert client.get("/assets/unknown").status_code == 404
         result = client.post("/recognize?lang=kn", files={"file": ("note.png", page())})
         assert result.json()["text"] == "kn\nkn"
         assert (

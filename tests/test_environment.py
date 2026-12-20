@@ -54,7 +54,7 @@ def test_colab_setup_ignores_partial_environment(tmp_path, monkeypatch):
     legacy = tmp_path / "venv-m3/bin/python"
     legacy.parent.mkdir(parents=True)
     legacy.write_text("incomplete")
-    repo = tmp_path / "cursive-unified"
+    repo = tmp_path / "cursive-inkline"
     repo.mkdir()
     calls = []
 

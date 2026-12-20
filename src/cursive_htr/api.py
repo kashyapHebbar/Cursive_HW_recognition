@@ -9,11 +9,15 @@ from typing import Literal
 from docx import Document
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .pages import MAX_BYTES, read_document
 
 app = FastAPI(title="Handwriting reader")
+app.mount(
+    "/assets", StaticFiles(directory=Path(__file__).with_name("web")), name="assets"
+)
 inference = Lock()
 counters = {"requests": 0, "failures": 0, "seconds": 0.0}
 

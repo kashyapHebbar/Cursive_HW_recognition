@@ -46,7 +46,7 @@ Expect both `training_step` and `checkpoint_roundtrip` to say `passed`. A null C
 3. Run all cells. Check the printed branch commit, device and both checks. The environment report in `runs/` records the environment and commit.
 4. After a disconnect, run all cells again. A new runtime fetches the current branch. A live runtime reuses its checkout to avoid discarding edits. Save notebook edits separately before ending a session.
 
-The checkout lives in `/content/cursive-unified`. The workspace is `/content/htr-workspace` or `/content/drive/MyDrive/CursiveHTR`. See [the unified guide](unified.md) for storage and privacy settings. The test checkpoint is removed after reload.
+The checkout lives in `/content/cursive-inkline`. The workspace is `/content/htr-workspace` or `/content/drive/MyDrive/CursiveHTR`. See [the unified guide](unified.md) for storage and privacy settings. The test checkpoint is removed after reload.
 
 ## Project map
 

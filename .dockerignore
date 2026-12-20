@@ -4,3 +4,5 @@
 !src/cursive_htr/*.py
 !src/cursive_htr/index.html
 !pyproject.toml
+!src/cursive_htr/web/
+!src/cursive_htr/web/*

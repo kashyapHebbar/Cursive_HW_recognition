@@ -17,7 +17,7 @@ Set `use_drive = True` to retain reports, checkpoints and user-supplied datasets
 | M5 | Select trocr-small for English decoder fine-tuning. The encoder stays frozen. Use a small batch to start. |
 | M6 | Enable own_pages to read an upright single-column photo or PDF. Select line for a pre-cropped line. Raw line boxes are in rendered page pixels. |
 | M7 | Choose en, hi, kn, or auto for pages. Auto runs all three recognizers per line and compares mean emitted-token scores. These scores are uncalibrated. Mixed-script lines, overlapping lines, tables and complex layouts remain experimental. |
-| M8–M9 | Enable launch_app for a runtime-local FastAPI service and an embedded editor. The editor uses pretrained ONNX models. Corrections export to TXT, JSON and DOCX. Browser printing supports PDF. |
+| M8–M9 | Inkline opens inside Colab by default. Set launch_app to False to skip the embedded React editor. The editor uses pretrained ONNX models. Corrections export to TXT, JSON and DOCX. Browser printing supports PDF. |
 | M10 | Run the service checks. Local deployment instructions appear below. |
 
 ### Data and training
@@ -40,7 +40,9 @@ make verify
 make serve
 ```
 
-Visit [the editor](http://127.0.0.1:8000/) or [the API reference](http://127.0.0.1:8000/docs). The /health route returns process-local request and failure counts and total processing seconds. On a host with Docker installed:
+On macOS with the project environment installed, double-click **Launch Inkline.command** to open port 8765 instead. See the [React app guide](../frontend/README.md) for frontend changes.
+
+With make serve, visit [the editor](http://127.0.0.1:8000/) or [the API reference](http://127.0.0.1:8000/docs). The /health route returns process-local request and failure counts and total processing seconds. On a host with Docker installed:
 
 ```sh
 make image

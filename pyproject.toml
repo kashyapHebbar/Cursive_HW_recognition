@@ -19,7 +19,7 @@ htr-check = "cursive_htr.check:main"
 htr-data = "cursive_htr.pipeline:main"
 
 [tool.setuptools.package-data]
-cursive_htr = ["index.html"]
+cursive_htr = ["index.html", "web/*"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
