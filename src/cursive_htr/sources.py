@@ -102,6 +102,11 @@ def demo(root, repo):
         yield record(root, path, "repository", "en", "demo", text)
     for lang, url, label, sha in PREVIEWS:
         path = base / lang / Path(url).name
+        bundled = repo / "examples/iiit" / path.name
+        if bundled.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists():
+                shutil.copyfile(bundled, path)
         download("https://ilocr.iiit.ac.in" + url, path, sha)
         yield record(root, path, "IIIT-preview", lang, "demo", label)
 

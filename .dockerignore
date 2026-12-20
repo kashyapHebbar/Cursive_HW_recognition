@@ -1,0 +1,6 @@
+*
+!src/
+!src/cursive_htr/
+!src/cursive_htr/*.py
+!src/cursive_htr/index.html
+!pyproject.toml

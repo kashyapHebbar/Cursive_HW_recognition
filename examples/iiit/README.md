@@ -1,0 +1,2 @@
+# Word previews
+Six unmodified JPEG samples from the IIIT-INDIC-HW-WORDS collection by IIIT Hyderabad, CVIT. The publisher lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for [Hindi](https://ilocr.iiit.ac.in/dataset/18/) and [Kannada](https://ilocr.iiit.ac.in/dataset/19/). Hindi filenames start with 10_. The other three are Kannada. Original URLs, labels and SHA-256 hashes are in src/cursive_htr/sources.py. Only for checking the pipeline. These are training previews and excluded from pilot scoring.

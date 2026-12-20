@@ -5,6 +5,7 @@ import hashlib
 import json
 import statistics
 import time
+import traceback
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -122,7 +123,7 @@ def benchmark(
                 report["results"].append(dict(lang=lang, name=name, **result))
                 print(f"  median {result['median_ms']} ms", flush=True)
             except Exception as exc:
-                print("FAILED", type(exc).__name__, str(exc)[:300])
+                traceback.print_exc()
                 report["failures"].append(
                     dict(lang=lang, name=name, error=type(exc).__name__)
                 )

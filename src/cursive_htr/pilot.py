@@ -3,6 +3,7 @@
 import hashlib
 import json
 import tempfile
+import time
 import zipfile
 import zlib
 from pathlib import Path
@@ -21,6 +22,17 @@ INDIC = {
 
 
 def span(url, start, end, out):
+    for attempt in range(3):
+        try:
+            out.seek(start)
+            return _span(url, start, end, out)
+        except (requests.RequestException, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(2**attempt)
+
+
+def _span(url, start, end, out):
     """HTTP range [start,end). Refuse an unexpected full-archive download."""
     with requests.get(
         url,

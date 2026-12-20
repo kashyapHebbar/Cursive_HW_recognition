@@ -1,18 +1,18 @@
 # Multilingual handwriting data and scoring
 
-[Run notebook 01 in Colab](https://colab.research.google.com/github/kashyapHebbar/Cursive_HW_recognition/blob/codex/m1-pytorch-colab/notebooks/01_datasets.ipynb) on a CPU runtime. To persist data under `MyDrive/CursiveHTR`, set `use_drive = True`. Otherwise the workspace disappears with the runtime. For local development, follow [setup](development.md), activate the virtual environment, and run from the repository root.
+[Open the unified notebook in Colab](https://colab.research.google.com/github/kashyapHebbar/Cursive_HW_recognition/blob/codex/unified-htr/notebooks/Handwriting.ipynb) on a CPU runtime. To persist data under `MyDrive/CursiveHTR`, set `use_drive = True`. Otherwise the workspace disappears with the runtime. For local development, follow [setup](development.md), activate the virtual environment, and run from the repository root.
 
 ## Pick an input
 
 | Notebook sources | Input and preparation |
 | --- | --- |
-| `["demo"]` | Two English repository photos plus three Hindi and three Kannada public training previews. The six downloads are verified against SHA-256 digests. Only use these for setup. |
-| `["iiit-hi", "iiit-kn"]` | Set `download_iiit = True` for the official IIIT word ZIPs. Select `splits = ["val"]` first. |
+| `["demo"]` | Two English repository photos plus three Hindi and three Kannada public training previews. The six bundled images are verified against SHA-256 digests. Only use these for setup. |
+| `["iiit-hi", "iiit-kn"]` | Set `fetch = True` for the official IIIT word ZIPs. Select `splits = ["val"]` first. |
 | `["iam"]` | Local IAM English lines, form metadata and split lists, described below. |
 | `["gnhk"]` | Local English pages with JSON polygons. |
 | `["custom"]` | Own word, line or page images and UTF-8 JSONL, including paired page transcriptions converted to this format. |
 
-Real sources can be combined. Use the same granularity for model comparisons. Keep separate scores for pages, lines and isolated words. Each manifest is regenerated under `data/processed`. Image paths are relative to the workspace. The notebook records the commit, manifest hash, duplicate count, split counts and scoring mode in `runs/`. Keep private data and predictions there.
+Real sources can be combined. Use the same granularity for model comparisons. Keep separate scores for pages, lines and isolated words. Each manifest is regenerated under `data/processed`. Image paths are relative to the workspace. The notebook records the commit, input hashes, split counts and scoring mode in `runs/`. Keep private data and predictions there.
 
 ### IIIT Hindi and Kannada
 
@@ -46,7 +46,7 @@ htr-data prepare --sources iam --splits train val test
 htr-data score data/processed/iiit-hi_iiit-kn_val.jsonl runs/predictions.json --split val
 ```
 
-For scoring, provide one JSON object mapping every sample ID in the chosen split to a predicted string. Use an empty string for a missed transcription. Extra and missing IDs fail. The notebook's built-in preview deletes the final grapheme to test scoring. It never runs a recognizer. Supply `predictions_file` and `score_split` for real results.
+For scoring, provide one JSON object mapping every sample ID in the chosen split to a predicted string. Use an empty string for a missed transcription. Extra and missing IDs fail. The unified notebook generates real predictions. Use the CLI above to score existing predictions.
 
 The scorer uses Unicode NFC and collapses whitespace. It preserves case, punctuation and joiners. CER, WER and GER divide summed Levenshtein edits by summed reference code points, whitespace-separated words and extended grapheme clusters respectively. Ratios can exceed one with insertions. Exact match is the fraction of normalized samples that match. Overall rates weight by reference length for each error metric. These metrics do not evaluate layout.
 

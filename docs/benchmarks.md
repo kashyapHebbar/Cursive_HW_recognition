@@ -1,6 +1,6 @@
 # M3 · Pretrained recognizers
 
-[Run notebook 02](https://colab.research.google.com/github/kashyapHebbar/Cursive_HW_recognition/blob/codex/m1-pytorch-colab/notebooks/02_benchmark.ipynb) on a T4 or L4. Select **Run all**. The notebook clones this branch and installs the benchmark extra in a disposable environment with the runtime's PyTorch. Initial model downloads total about 4.5 GB for the full comparison. Start a fresh runtime to pick up a new commit.
+[Open the unified notebook](https://colab.research.google.com/github/kashyapHebbar/Cursive_HW_recognition/blob/codex/unified-htr/notebooks/Handwriting.ipynb) on a T4 or L4. Select **Run all**. The notebook clones this branch and installs the benchmark extra in a disposable environment with the runtime's PyTorch. Initial model downloads total about 4.5 GB for the full comparison. Start a fresh runtime to pick up a new commit.
 
 | Mode | Inputs |
 | --- | --- |
@@ -9,7 +9,7 @@
 | manifest | One labeled split in a [Milestone 2 manifest](datasets.md). Set the relative path, split and limit. Enable Drive for existing Drive files. |
 | upload | Cropped images in one chosen language. Returns predictions only. Whole notebook pages need segmentation first. |
 
-The default uses all available engines below. Disable full_suite to omit TrOCR Large and ConvText. Model weights stay in the runtime cache. With Drive enabled, reports and pilot data persist under MyDrive/CursiveHTR. Reports include reference text, predictions and input IDs. Keep them private for personal documents.
+Select pilot and the full suite for all available engines below. Quick uses only ONNX and standard omits Large and ConvText. Model weights stay in the runtime cache. With Drive enabled, reports persist under MyDrive/CursiveHTR. Reports include reference text, predictions and input IDs. Keep them private for personal documents.
 
 ## Local pilot results
 

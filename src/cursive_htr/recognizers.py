@@ -29,12 +29,10 @@ TESS = "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
 CODES = {"en": "eng", "hi": "hin", "kn": "kan"}
 
 
-def trocr(size, device):
-    import torch
-    from transformers import TrOCRProcessor, VisionEncoderDecoderModel
+def trocr_folder(size):
 
     name = f"microsoft/trocr-{size}-handwritten"
-    folder = snapshot_download(
+    return snapshot_download(
         name,
         revision=TROCR[size],
         allow_patterns=[
@@ -44,6 +42,13 @@ def trocr(size, device):
             "model.safetensors" if size == "base" else "pytorch_model.bin",
         ],
     )
+
+
+def trocr(size, device, folder=None):
+    import torch
+    from transformers import TrOCRProcessor, VisionEncoderDecoderModel
+
+    folder = folder or trocr_folder(size)
     processor = TrOCRProcessor.from_pretrained(folder, use_fast=False)
     dtype = torch.float16 if device == "cuda" else torch.float32
     model = (
@@ -77,7 +82,7 @@ def decode(ids, alphabet):
     return "".join(result)
 
 
-def onnx(lang):
+def onnx(lang, *, with_score=False):
     from pathlib import Path
 
     import onnxruntime as ort
@@ -129,7 +134,16 @@ def onnx(lang):
             np.asarray(resized, dtype=np.float32).transpose(2, 0, 1)[::-1] / 127.5 - 1
         )
         logits = session.run(None, {inp.name: pixels})[0]
-        return decode(logits[0].argmax(-1), alphabet)
+        ids = logits[0].argmax(-1)
+        text = decode(ids, alphabet)
+        if not with_score:
+            return text
+        kept = (ids != 0) & (ids != np.r_[0, ids[:-1]])
+        probabilities = logits[0]
+        if not np.allclose(probabilities.sum(-1), 1, atol=1e-3):
+            probabilities = np.exp(probabilities - probabilities.max(-1, keepdims=True))
+            probabilities /= probabilities.sum(-1, keepdims=True)
+        return text, float(probabilities[kept].max(-1).mean()) if kept.any() else 0.0
 
     return predict
 
