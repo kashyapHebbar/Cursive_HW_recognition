@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.request import urlopen
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .data import SPLITS, local
 
@@ -209,7 +209,8 @@ def gnhk(root):
             lines = defaultdict(list)
             for word in json.loads(annotation.read_text(encoding="utf-8")):
                 lines[int(word["line_idx"])].append(word)
-            with Image.open(path) as page:
+            with Image.open(path) as original:
+                page = ImageOps.exif_transpose(original)
                 for idx, words in lines.items():
                     if any(
                         w.get("type", "H") != "H" or w["text"].startswith("%")
