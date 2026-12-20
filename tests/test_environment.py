@@ -46,3 +46,38 @@ def test_colab_notebook(notebook_path):
         if cell.cell_type == "code":
             compile(cell.source, str(notebook_path), "exec")
             assert not cell.outputs
+
+
+def test_colab_setup_ignores_partial_environment(tmp_path, monkeypatch):
+    import subprocess
+
+    legacy = tmp_path / "venv-m3/bin/python"
+    legacy.parent.mkdir(parents=True)
+    legacy.write_text("incomplete")
+    repo = tmp_path / "cursive-m3"
+    repo.mkdir()
+    calls = []
+
+    def run(cmd, **kwargs):
+        calls.append([str(arg) for arg in cmd])
+        output = {
+            "origin": "https://github.com/kashyapHebbar/Cursive_HW_recognition.git",
+            "--show-current": "codex/m1-pytorch-colab",
+            "HEAD": "abc",
+        }.get(cmd[-1], "")
+        return subprocess.CompletedProcess(cmd, 0, stdout=output)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    notebook = nbformat.read("notebooks/02_benchmark.ipynb", 4)
+    setup = next(
+        c.source
+        for c in notebook.cells
+        if c.cell_type == "code" and "def git(" in c.source
+    )
+    scope = {"use_drive": False}
+    for _ in range(2):
+        exec(compile(setup.replace("/content", str(tmp_path)), "setup", "exec"), scope)
+    targets = [cmd[-1] for cmd in calls if cmd[1:3] == ["-m", "virtualenv"]]
+    assert len(set(targets)) == 2
+    assert all(cmd[1:3] != ["-m", "venv"] and str(legacy) not in cmd for cmd in calls)
+    assert legacy.read_text() == "incomplete"
