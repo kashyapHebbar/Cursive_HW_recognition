@@ -8,10 +8,10 @@ setup:
 	$(BIN)/python -m pip install -e '.[dev]'
 
 check:
-	$(BIN)/htr-check
+	PYTHONPATH=src $(BIN)/htr-check
 
 test:
-	$(BIN)/python -m pytest -q
+	PYTHONPATH=src $(BIN)/python -m pytest -q
 
 lint:
 	$(BIN)/ruff check src tests notebooks

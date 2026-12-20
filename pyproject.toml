@@ -7,13 +7,14 @@ name = "cursive-htr"
 version = "0.1.0"
 description = "PyTorch development tools for connected handwriting recognition"
 requires-python = ">=3.11"
-dependencies = ["torch>=2.4,<3", "Pillow>=10", "numpy>=1.26,<3"]
+dependencies = ["torch>=2.4,<3", "Pillow>=10", "numpy>=1.26,<3", "rapidfuzz>=3.9,<4", "regex>=2024.11.6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1", "nbformat>=5.10,<6"]
 
 [project.scripts]
 htr-check = "cursive_htr.check:main"
+htr-data = "cursive_htr.pipeline:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

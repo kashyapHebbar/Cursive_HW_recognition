@@ -38,10 +38,11 @@ def test_cpu_roundtrip_preserves_workspace(tmp_path):
         assert (root / name).is_dir()
 
 
-def test_colab_notebook():
-    notebook = nbformat.read("notebooks/00_environment.ipynb", as_version=4)
+@pytest.mark.parametrize("notebook_path", sorted(Path("notebooks").glob("*.ipynb")))
+def test_colab_notebook(notebook_path):
+    notebook = nbformat.read(notebook_path, as_version=4)
     nbformat.validate(notebook)
     for cell in notebook.cells:
         if cell.cell_type == "code":
-            compile(cell.source, "00_environment.ipynb", "exec")
+            compile(cell.source, str(notebook_path), "exec")
             assert not cell.outputs
